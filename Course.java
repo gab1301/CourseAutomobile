@@ -159,4 +159,9 @@ public class Course {
         }
         return classement.isEmpty() ? null : classement.get(0);
     }
+
+    @Override
+    public String toString() {
+        return "[" + id + "] " + nom + " (" + distanceTotale + " km) - État : " + etat;
+    }
 }
