@@ -1,7 +1,3 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Objects;
 
 public class Voiture {
@@ -71,6 +67,11 @@ public class Voiture {
         if (this == o) return true;
         if (!(o instanceof Voiture voiture)) return false;
         return Objects.equals(id, voiture.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override
