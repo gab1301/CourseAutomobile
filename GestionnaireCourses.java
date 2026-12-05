@@ -70,10 +70,10 @@ public class GestionnaireCourses {
         Course[] coursesAVerifier = {courseCourante, derniereCourse};
         for (Course c : coursesAVerifier) {
             if (c != null && c.getEtat() != EtatCourse.TERMINEE) {
-                boolean inscrite = c.getParticipations().stream()
-                        .anyMatch(p -> p.getVoiture().getId().equalsIgnoreCase(idNettoye));
-                if (inscrite) {
-                    return true;
+                for (ParticipationCourse p : c.getParticipations()) {
+                    if (p.getVoiture().getId().equalsIgnoreCase(idNettoye)) {
+                        return true;
+                    }
                 }
             }
         }
