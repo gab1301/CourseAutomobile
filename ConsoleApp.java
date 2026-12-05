@@ -16,6 +16,11 @@ public class ConsoleApp {
     }
 
     public void executer(String[] args) {
+        if (args != null && args.length > 0 && "--demo".equalsIgnoreCase(args[0])) {
+            executerModeDemo();
+            return;
+        }
+
         boolean continuer = true;
         while (continuer) {
             afficherMenu();
@@ -37,6 +42,18 @@ public class ConsoleApp {
                 System.out.println("Erreur : " + e.getMessage());
             }
         }
+    }
+
+    private void executerModeDemo() {
+        System.out.println("=== MODE DEMONSTRATION AUTOMATIQUE ===");
+        gestionnaire.ajouterVoiture("V1", "F40", "Ferrari", 120.0);
+        gestionnaire.ajouterVoiture("V2", "911 GT3", "Porsche", 115.0);
+        gestionnaire.ajouterVoiture("V3", "M3", "BMW", 105.0);
+
+        List<Voiture> participantes = gestionnaire.listerVoitures();
+        gestionnaire.creerCourse("C1", "Grand Prix Demo", 500.0, participantes);
+        Course terminee = gestionnaire.listerVoitures().isEmpty() ? null : gestionnaire.lancerSimulationAutomatique();
+        afficherClassementCourse(terminee);
     }
 
     private void afficherMenu() {
@@ -121,7 +138,7 @@ public class ConsoleApp {
         System.out.println("Voitures disponibles :");
         disponibles.forEach(System.out::println);
         System.out.print("Entrez les IDs séparés par des virgules : ");
-        String[] ids = scanner.nextLine().split(",");
+        String[] ids = scanner.nextLine().trim().split(",");
 
         List<Voiture> selection = new ArrayList<>();
         for (String rawId : ids) {
