@@ -38,6 +38,8 @@ public class ConsoleApp {
                     case "0" -> continuer = false;
                     default -> System.out.println("Choix invalide.");
                 }
+            } catch (NumberFormatException e) {
+                System.out.println("Erreur de saisie : veuillez entrer un nombre valide.");
             } catch (Exception e) {
                 System.out.println("Erreur : " + e.getMessage());
             }
